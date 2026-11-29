@@ -8,7 +8,7 @@ A calm advent calendar for  2026. Each day one door opens in a snowy winter vill
 - 🌬️ **BREATH**: a gentle 30–120 second breathing practice with a visual timer.
 - ⚡ **PHYSICS**: a bit of everyday movement with EASY / MEDIUM / HARD levels.
 
-One challenge per day is enough. Progress is saved on your device, and you can make a share card for any day.
+One challenge per day is enough. You can make a share card for sharing with friends!
 
 There are no accounts, no backend, no database, no leaderboards, no payments and no AI-generated content. The site is plain HTML, CSS and JavaScript, so it can be hosted anywhere as static files (it is set up for GitHub Pages).
 
