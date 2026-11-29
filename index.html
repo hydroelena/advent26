@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Advent Joy 2026 · 24 little moments</title>
+
+  <meta
+    name="description"
+    content="Give yourself 24 little moments of care. One day at a time. with Love, Elena A tiny daily challenge for December 1–24: a question, a breath, or a bit of movement."
+  >
+
+  <meta name="theme-color" content="#0b1530">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Advent Joy 2026">
+  <meta property="og:description" content="Give yourself 24 little moments of care, one day at a time. with Love, Elena.">
+  <meta property="og:image" content="assets/og-image.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#village">Skip to the doors</a>
+
+  <!-- Night sky -->
+  <div class="sky" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+  <div class="app" id="app">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="site-header">
+
+      <div class="brand">
+        <p class="eyebrow">December 2026</p>
+
+        <h1 class="title">Advent joy</h1>
+
+        <p class="subtitle">
+          Give yourself 24 little moments to make December brighter. One day at a time
+        </p>
+	 <p class="subtitle">
+	   Cheers, Elena.
+        </p>
+      </div>
+
+      <button
+        class="icon-btn header-share"
+        id="headerShare"
+        type="button"
+        aria-label="Create a share card"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main id="main" class="layout">
+
+      <!-- Progress -->
+
+      <section
+        class="intro"
+        aria-labelledby="progressLabel"
+      >
+
+        <div class="progress">
+
+          <p
+            class="progress-text"
+            id="progressLabel"
+          >
+            <strong id="progressCount">0 / 24</strong>
+            days
+          </p>
+
+          <div
+            class="progress-bar"
+            role="progressbar"
+            aria-labelledby="progressLabel"
+            aria-valuemin="0"
+            aria-valuemax="24"
+            aria-valuenow="0"
+            id="progressBar"
+          >
+            <span
+              class="progress-fill"
+              id="progressFill"
+            ></span>
+          </div>
+
+        </div>
+
+        <div
+          class="status"
+          id="status"
+          aria-live="polite"
+        ></div>
+
+      </section>
+
+
+      <!-- =========================
+           CHRISTMAS SCENE
+      ========================== -->
+
+      <section
+        class="scene"
+        id="village"
+        aria-label="Advent village with 24 doors"
+        tabindex="-1"
+      >
+
+        <!-- Moon -->
+
+        <div
+          class="moon"
+          aria-hidden="true"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+
+        <!-- Distant hills -->
+
+        <svg
+          class="hills"
+          viewBox="0 0 800 400"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+
+          <defs>
+
+            <linearGradient
+              id="hillFar"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+              <stop
+                offset="0"
+                stop-color="#253a72"
+              />
+              <stop
+                offset="1"
+                stop-color="#16255050"
+              />
+            </linearGradient>
+
+            <linearGradient
+              id="hillNear"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+              <stop
+                offset="0"
+                stop-color="#9fb2db"
+              />
+              <stop
+                offset=".35"
+                stop-color="#5e75ad"
+              />
+              <stop
+                offset="1"
+                stop-color="#22366c"
+              />
+            </linearGradient>
+
+          </defs>
+
+          <path
+            d="M0 90 C120 40 230 70 330 52 C440 34 540 10 650 44 C720 64 770 58 800 50 V400 H0 Z"
+            fill="url(#hillFar)"
+          />
+
+          <path
+            d="M0 200 C150 150 280 180 400 170 C540 158 660 140 800 175 V400 H0 Z"
+            fill="url(#hillNear)"
+            opacity=".9"
+          />
+
+        </svg>
+
+
+        <!-- =========================
+             LEFT VILLAGE
+        ========================== -->
+
+        <svg
+          class="village village--left"
+          viewBox="0 0 220 120"
+          aria-hidden="true"
+          focusable="false"
+        >
+
+          <path
+            d="M10 120 V78 l26 -22 l26 22 V120 Z"
+            fill="#132250"
+          />
+
+          <path
+            d="M62 120 V66 l34 -28 l34 28 V120 Z"
+            fill="#17295c"
+          />
+
+          <path
+            d="M128 120 V86 l22 -18 l22 18 V120 Z"
+            fill="#132250"
+          />
+
+          <rect
+            x="28"
+            y="86"
+            width="9"
+            height="11"
+            rx="1"
+            fill="#f6c76a"
+            opacity=".85"
+          />
+
+          <rect
+            x="80"
+            y="76"
+            width="9"
+            height="12"
+            rx="1"
+            fill="#f6c76a"
+            opacity=".6"
+          />
+
+          <rect
+            x="102"
+            y="92"
+            width="9"
+            height="12"
+            rx="1"
+            fill="#f6c76a"
+            opacity=".9"
+          />
+
+          <rect
+            x="144"
+            y="94"
+            width="8"
+            height="10"
+            rx="1"
+            fill="#f6c76a"
+            opacity=".7"
+          />
+
+          <path
+            d="M8 79 l28 -24 l28 24 l-4 2 l-24 -20 l-24 20 Z
+               M60 67 l36 -30 l36 30 l-4 2 l-32 -26 l-32 26 Z"
+            fill="#e7eefa"
+            opacity=".85"
+          />
+
+        </svg>
+
+
+        <!-- =========================
+             RIGHT VILLAGE
+        ========================== -->
+
+        <svg
+          class="village village--right"
+          viewBox="0 0 220 120"
+          aria-hidden="true"
+          focusable="false"
+        >
+
+          <path
+            d="M40 120 V72 l30 -26 l30 26 V120 Z"
+            fill="#17295c"
+          />
+
+          <path
+            d="M100 120 V84 l24 -20 l24 20 V120 Z"
+            fill="#132250"
+          />
+
+          <path
+            d="M150 120 V70 l30 -24 l30 24 V120 Z"
+            fill="#17295c"
+          />
+
+          <rect
+            x="62"
+            y="82"
+            width="9"
+            height="12"
+            rx="1"
+            fill="#f6c76a"
+            opacity=".8"
+          />
+
+          <rect
+            x="118"
+            y="94"
+            width="8"
+            height="10"
+            rx="1"
+            fill="#f6c76a"
+            opacity=".65"
+          />
+
+          <rect
+            x="172"
+            y="80"
+            width="9"
+            height="12"
+            rx="1"
+            fill="#f6c76a"
+            opacity=".9"
+          />
+
+          <path
+            d="M38 73 l32 -28 l32 28 l-4 2 l-28 -24 l-28 24 Z
+               M148 71 l32 -26 l32 26 l-4 2 l-28 -22 l-28 22 Z"
+            fill="#e7eefa"
+            opacity=".85"
+          />
+
+        </svg>
+
+
+        <!-- =========================
+             LEFT FOREST
+        ========================== -->
+
+        <svg
+          class="trees trees--left"
+          viewBox="0 0 200 400"
+          aria-hidden="true"
+          focusable="false"
+        >
+
+          <g fill="#0d1838">
+
+            <path
+              d="M60 400 V360 H52 L20 360 L52 290 L30 290 L60 220 L42 220 L70 150 L98 220 L80 220 L110 290 L88 290 L120 360 L88 360 V400 Z"
+            />
+
+            <path
+              d="M140 400 V372 L112 372 L138 318 L122 318 L146 262 L170 318 L154 318 L180 372 L152 372 V400 Z"
+            />
+
+            <path
+              d="M10 400 V380 L-10 380 L12 336 L0 336 L18 296 L36 336 L24 336 L46 380 L26 380 V400 Z"
+            />
+
+          </g>
+
+          <g
+            fill="#e6edf9"
+            opacity=".92"
+          >
+
+            <path
+              d="M70 150 L84 185 Q70 178 56 185 Z"
+            />
+
+            <path
+              d="M146 262 L157 288 Q146 283 135 288 Z"
+            />
+
+          </g>
+
+        </svg>
+
+
+        <!-- =========================
+             RIGHT FOREST
+        ========================== -->
+
+        <svg
+          class="trees trees--right"
+          viewBox="0 0 200 400"
+          aria-hidden="true"
+          focusable="false"
+        >
+
+          <g fill="#0d1838">
+
+            <path
+              d="M130 400 V362 L96 362 L128 296 L108 296 L136 232 L118 232 L144 166 L170 232 L152 232 L180 296 L160 296 L192 362 L158 362 V400 Z"
+            />
+
+            <path
+              d="M54 400 V376 L28 376 L52 326 L38 326 L60 276 L82 326 L68 326 L92 376 L66 376 V400 Z"
+            />
+
+          </g>
+
+          <g
+            fill="#e6edf9"
+            opacity=".92"
+          >
+
+            <path
+              d="M144 166 L157 198 Q144 192 131 198 Z"
+            />
+
+            <path
+              d="M60 276 L70 300 Q60 295 50 300 Z"
+            />
+
+          </g>
+
+        </svg>
+
+
+        <!-- =========================
+             MAIN HOUSE
+             KEEP THIS — APP.JS USES IT
+        ========================== -->
+
+        <div
+          class="house"
+          id="house"
+        >
+
+          <svg
+            class="roof"
+            viewBox="0 0 400 170"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+
+            <defs>
+
+              <linearGradient
+                id="roofGrad"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#3a2238"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#26142a"
+                />
+              </linearGradient>
+
+              <linearGradient
+                id="gableGrad"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#6e2b3c"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#5a2232"
+                />
+              </linearGradient>
+
+            </defs>
+
+            <rect
+              x="290"
+              y="24"
+              width="32"
+              height="90"
+              fill="#3a2a3e"
+            />
+
+            <rect
+              x="284"
+              y="16"
+              width="44"
+              height="13"
+              rx="3"
+              fill="#e9eef8"
+            />
+
+            <polygon
+              points="200,6 400,170 0,170"
+              fill="url(#roofGrad)"
+            />
+
+            <polygon
+              points="200,34 366,170 34,170"
+              fill="url(#gableGrad)"
+            />
+
+            <path
+              d="M200 2 L400 166 L390 172 L200 18 L10 172 L0 166 Z"
+              fill="#eef3fb"
+            />
+
+          </svg>
+
+
+          <!-- Chimney smoke -->
+
+          <div
+            class="chimney-smoke"
+            aria-hidden="true"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+
+          <!--
+            IMPORTANT:
+            app.js dynamically creates the 24 doors here.
+            Do not remove or rename #doors.
+          -->
+
+          <div
+            class="facade"
+            id="doors"
+            role="list"
+            aria-label="Doors, December 1 to 24"
+          ></div>
+
+
+          <!-- Lanterns -->
+
+          <div
+            class="lanterns"
+            aria-hidden="true"
+          >
+            <span></span>
+            <span></span>
+          </div>
+
+        </div>
+
+<!-- =====================================================
+     MAGICAL NIGHT VISITORS
+====================================================== -->
+
+<!-- Baba Yaga flying slowly across the moon -->
+<div class="sky-character baba-yaga" aria-hidden="true">
+  <div class="baba-body"></div>
+  <div class="baba-head"></div>
+  <div class="baba-hat"></div>
+  <div class="baba-broom"></div>
+  <div class="baba-cloak"></div>
+</div>
+
+
+
+
+
+<!-- Cute white rabbit -->
+<div class="rabbit-scene" aria-hidden="true">
+  <svg class="rabbit" viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <radialGradient id="rabbitFur" cx="35%" cy="25%" r="80%">
+        <stop offset="0%" stop-color="#fffefa"/>
+        <stop offset="70%" stop-color="#f6f3ed"/>
+        <stop offset="100%" stop-color="#e7e2da"/>
+      </radialGradient>
+
+      <radialGradient id="rabbitChest" cx="40%" cy="20%" r="90%">
+        <stop offset="0%" stop-color="#fffefa"/>
+        <stop offset="100%" stop-color="#ebe7df"/>
+      </radialGradient>
+
+      <filter id="rabbitShadow" x="-30%" y="-30%" width="160%" height="180%">
+        <feDropShadow dx="0" dy="5" stdDeviation="5"
+                      flood-color="#111827" flood-opacity=".28"/>
+      </filter>
+    </defs>
+
+    <!-- ground shadow -->
+    <ellipse
+      cx="128"
+      cy="174"
+      rx="54"
+      ry="7"
+      fill="rgba(0,0,0,.18)"
+    />
+
+    <g filter="url(#rabbitShadow)">
+
+      <!-- huge fluffy rear haunch -->
+      <ellipse
+        cx="154"
+        cy="116"
+        rx="48"
+        ry="42"
+        fill="url(#rabbitFur)"
+      />
+
+      <!-- body -->
+      <ellipse
+        cx="118"
+        cy="112"
+        rx="62"
+        ry="42"
+        fill="url(#rabbitFur)"
+      />
+
+      <!-- fluffy chest -->
+      <path
+        d="
+          M78 87
+          C62 99 62 126 73 145
+          C82 158 101 159 111 147
+          C118 136 111 117 105 101
+          C99 89 89 84 78 87Z
+        "
+        fill="url(#rabbitChest)"
+      />
+
+      <!-- back fur tufts -->
+      <path
+        d="
+          M121 76
+          C128 70 136 75 140 82
+          C148 72 158 76 161 85
+          C169 77 179 82 178 93
+          C188 89 195 97 190 106
+        "
+        fill="#f8f5ef"
+      />
+
+      <!-- rear foot -->
+      <ellipse
+        cx="178"
+        cy="150"
+        rx="31"
+        ry="13"
+        fill="#eeeae3"
+      />
+
+      <!-- front leg -->
+      <path
+        d="
+          M75 119
+          C68 132 68 151 75 163
+          C80 170 91 169 94 160
+          C97 149 92 130 87 118Z
+        "
+        fill="#f7f4ee"
+      />
+
+      <!-- second front leg -->
+      <path
+        d="
+          M91 119
+          C87 135 88 154 94 164
+          C99 170 109 168 111 160
+          C113 149 107 128 103 117Z
+        "
+        fill="#ece8e1"
+      />
+
+      <!-- neck -->
+      <ellipse
+        cx="75"
+        cy="80"
+        rx="34"
+        ry="35"
+        fill="url(#rabbitFur)"
+      />
+
+      <!-- head -->
+      <ellipse
+        cx="60"
+        cy="58"
+        rx="36"
+        ry="32"
+        fill="url(#rabbitFur)"
+      />
+
+      <!-- cheek -->
+      <ellipse
+        cx="39"
+        cy="72"
+        rx="18"
+        ry="14"
+        fill="#faf7f1"
+      />
+
+      <!-- left ear -->
+      <path
+        d="
+          M43 37
+          C30 14 29 -6 41 2
+          C55 11 60 31 55 46Z
+        "
+        fill="url(#rabbitFur)"
+      />
+
+      <!-- right ear -->
+      <path
+        d="
+          M63 35
+          C60 13 65 -9 76 2
+          C87 13 82 34 73 47Z
+        "
+        fill="url(#rabbitFur)"
+      />
+
+      <!-- inner left ear -->
+      <path
+        d="
+          M42 32
+          C36 17 36 8 41 9
+          C48 13 52 28 50 38Z
+        "
+        fill="#e8c7c9"
+      />
+
+      <!-- inner right ear -->
+      <path
+        d="
+          M67 32
+          C66 17 69 8 73 10
+          C79 15 77 29 72 38Z
+        "
+        fill="#e8c7c9"
+      />
+
+      <!-- forehead fur -->
+      <path
+        d="
+          M45 36
+          C49 31 55 30 59 34
+          C64 29 70 31 73 36
+          C69 39 64 41 58 40
+          C53 41 48 39 45 36Z
+        "
+        fill="#fffefa"
+      />
+
+      <!-- eye -->
+      <ellipse
+        cx="58"
+        cy="53"
+        rx="5"
+        ry="5.8"
+        fill="#29262a"
+      />
+
+      <circle
+        cx="59.5"
+        cy="51.5"
+        r="1.7"
+        fill="#ffffff"
+      />
+
+      <!-- tiny eyelash -->
+      <path
+        d="M53 48 Q57 45 61 48"
+        fill="none"
+        stroke="#40393b"
+        stroke-width="1.2"
+        stroke-linecap="round"
+      />
+
+      <!-- nose -->
+      <path
+        d="
+          M29 67
+          Q34 62 39 67
+          Q34 72 29 67Z
+        "
+        fill="#6a4d51"
+      />
+
+      <!-- mouth -->
+      <path
+        d="M34 70 Q37 75 41 70"
+        fill="none"
+        stroke="#624c50"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+
+      <!-- whiskers -->
+      <g
+        fill="none"
+        stroke="#aaa49e"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        opacity=".85"
+      >
+        <path d="M31 67 L4 60"/>
+        <path d="M31 70 L2 70"/>
+        <path d="M33 73 L7 81"/>
+      </g>
+
+      <!-- fluffy tail -->
+      <g>
+        <circle cx="194" cy="93" r="20" fill="#fffefa"/>
+        <circle cx="205" cy="87" r="14" fill="#f8f5ef"/>
+        <circle cx="208" cy="99" r="12" fill="#f2eee7"/>
+      </g>
+
+      <!-- little paw detail -->
+      <path
+        d="M72 157 Q78 161 84 157"
+        fill="none"
+        stroke="#d7d1ca"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+
+    </g>
+  </svg>
+</div>
+
+        <!-- =================================================
+             NEW LUXURY CHRISTMAS TREE
+             Decorative only — does NOT interfere with house
+        ================================================== -->
+
+        <div
+          class="christmas-tree"
+          aria-hidden="true"
+        >
+
+          <!-- Star -->
+
+          <span class="tree-star"></span>
+
+
+          <!-- Tree silhouette -->
+
+          <span class="tree-layer tree-layer--top"></span>
+          <span class="tree-layer tree-layer--middle"></span>
+          <span class="tree-layer tree-layer--bottom"></span>
+
+
+          <!-- Warm micro lights -->
+
+          <span class="tree-lights">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+
+
+          <!-- Velvet ribbon -->
+
+          <span class="tree-ribbon"></span>
+
+
+          <!-- Elegant ornaments -->
+
+          <span class="tree-ornaments">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+
+
+          <!-- Presents -->
+
+          <span class="tree-gifts">
+
+            <i class="gift gift--one"></i>
+            <i class="gift gift--two"></i>
+            <i class="gift gift--three"></i>
+            <i class="gift gift--four"></i>
+
+          </span>
+
+        </div>
+
+
+        <!-- Snow-covered ground -->
+
+        <svg
+          class="ground"
+          viewBox="0 0 800 80"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+
+          <path
+            d="M0 30 C120 12 260 26 400 22 C540 18 660 6 800 26 V80 H0 Z"
+            fill="#e3ebf8"
+          />
+
+          <path
+            d="M0 52 C200 40 360 54 520 46 C640 40 720 44 800 50 V80 H0 Z"
+            fill="#cbd7ee"
+          />
+
+        </svg>
+
+      </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+      <p
+        class="storage-note"
+        id="storageNote"
+        hidden
+      >
+        Your progress can’t be saved in this browser,
+        so it will reset when you leave.
+      </p>
+
+      <p>
+        No accounts. Your progress stays on this device.
+      </p>
+
+      <p>
+        <button
+          class="link-btn"
+          type="button"
+          id="privacyBtn"
+        >
+          Privacy
+        </button>
+      </p>
+
+    </footer>
+
+  </div>
+
+
+  <!-- Toast -->
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- Dialog layer — created by app.js -->
+
+  <div
+    class="dialog-layer"
+    id="dialogLayer"
+  ></div>
+
+
+  <noscript>
+    <p class="noscript">
+      Advent Challenge needs JavaScript to open its doors.
+    </p>
+  </noscript>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script src="data.js"></script>
+  <script src="analytics.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
