@@ -26,7 +26,7 @@
     provider: 'goatcounter',
 
     // GoatCounter: your site code, e.g. 'myadvent' for https://myadvent.goatcounter.com
-    goatcounterCode: '',
+    goatcounterCode: 'advent26',
 
     // Plausible: the domain registered in Plausible, e.g. 'example.github.io'
     plausibleDomain: '',
